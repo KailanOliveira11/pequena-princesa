@@ -82,6 +82,7 @@ h2{text-align:center;color:var(--wine);font-weight:normal;font-size:clamp(27px,6
 <p class="kicker">Uma surpresa feita com carinho</p>
 <h1>Pequena Princesa<br>do meu Coração</h1>
 <p class="intro">Hoje eu queria transformar algumas palavras em um carinho especial. Preparei esta pequena surpresa para celebrar você, seu dia e tudo de bonito que ainda está por vir. 💗</p>
+<a href="parte2.html" style="display:inline-block;margin:8px 6px 0;padding:15px 24px;border-radius:999px;background:linear-gradient(135deg,#d77b9f,#b94e7a);color:white;text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 9px 23px #ce568544">Ir para a Parte 2 🎁</a>
 <button id="birthdayButton" type="button" aria-expanded="false" aria-controls="birthdayLetter">Abrir sua primeira cartinha ✨</button>
 </section>
 
@@ -125,27 +126,7 @@ h2{text-align:center;color:var(--wine);font-weight:normal;font-size:clamp(27px,6
 <p>Faça um pedido, feche os olhinhos por um instante e nunca deixe de acreditar na magia das coisas boas. Que venham muitos motivos para comemorar!</p>
 <p style="font-size:25px;margin-top:18px">🎉 🎀 ✨ 🎈</p>
 
-<div style="text-align:center">
-<button id="secretGiftButton" type="button">Abrir meu último presentinho 🎁</button>
-</div>
 </section>
-<section class="gift-stage" id="secretGift" aria-labelledby="giftTitle">
-<div class="section-mark">🎀 ✨ 🎀</div>
-<h2 id="giftTitle">Um presente guardado com carinho</h2>
-<div class="gift-box-wrap">
-<div class="gift-box" id="animatedGift" role="img" aria-label="Caixa de presente rosa e dourada">
-<div class="gift-lid"><span class="gift-bow"></span></div><div class="gift-base"></div>
-</div>
-</div>
-<button id="openGift" type="button">Desembrulhar sua surpresa 💗</button>
-<div class="gift-message" id="giftMessage">
-<p class="gift-note">“Talvez a distância não deixe a gente pertinho, mas espero que, sempre que ouvir essa melodia, você se lembre de que alguém preparou tudo isso pensando em você.”</p>
-<p>Que essa pequena música seja uma lembrança doce deste carinho. Obrigado por fazer parte de um pedacinho tão bonito do meu ano. 💗</p>
-<p style="font-size:28px">♡ ✨ 🌷 ♡</p>
-</div>
-<p style="font:12px Arial,sans-serif;color:#bd829c;margin-top:18px" id="musicHint">A melodia começa quando você abrir o presente. 🔔</p>
-</section>
-
 <p class="footer">Feito com carinho, especialmente para você ♡</p>
 </main>
 <script>
@@ -169,35 +150,6 @@ function celebrate(){
   document.body.appendChild(item);setTimeout(()=>item.remove(),11000);
  }
 }
-
-document.getElementById('secretGiftButton').addEventListener('click',()=>{
- const stage=document.getElementById('secretGift');stage.classList.add('show');
- document.getElementById('secretGiftButton').disabled=true;
- stage.scrollIntoView({behavior:'smooth',block:'center'});
-});
-let melodyStarted=false;
-function playOriginalMelody(){
- if(melodyStarted)return;melodyStarted=true;
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx){document.getElementById('musicHint').textContent='Seu navegador não permite tocar a melodia, mas a mensagem continua aqui. 💗';return}
- const ctx=new AudioCtx();const master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination);
- const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,587.33,523.25,392];
- notes.forEach((hz,i)=>{
-  const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.42;
-  osc.type='sine';osc.frequency.value=hz;gain.gain.setValueAtTime(.001,start);
-  gain.gain.exponentialRampToValueAtTime(.7,start+.05);gain.gain.exponentialRampToValueAtTime(.001,start+.38);
-  osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+.4);
- });
- document.getElementById('musicHint').textContent='Uma pequena melodia original, feita para acompanhar este carinho. 🎶';
-}
-document.getElementById('openGift').addEventListener('click',()=>{
- document.getElementById('animatedGift').classList.add('open');
- document.getElementById('giftMessage').classList.add('show');
- document.getElementById('openGift').disabled=true;
- playOriginalMelody();
- document.getElementById('giftMessage').scrollIntoView({behavior:'smooth',block:'center'});
- celebrate();
-});
 
 const ambient=['♡','✧','♥','✦'];
 for(let i=0;i<18;i++){
