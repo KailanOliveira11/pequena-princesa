@@ -83,7 +83,7 @@ function scheduleBar(){
 }
 async function startMusic(){
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.getElementById('status').textContent='Este navegador não oferece suporte ao áudio.';return}ctx=new AC();master=ctx.createGain();master.gain.value=.24;master.connect(ctx.destination)}
- await ctx.resume();if(playing)return;playing=true;document.getElementById('status').textContent='Tocando uma melodia original para acompanhar seu presente. 💗';scheduleBar();
+ await ctx.resume();if(playing)return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(.24,ctx.currentTime);playing=true;document.getElementById('status').textContent='Tocando uma melodia original para acompanhar seu presente. 💗';scheduleBar();
 }
 function stopMusic(){playing=false;clearTimeout(loopTimer);if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.04)}document.getElementById('status').textContent='Melodia pausada. Quando quiser, é só tocar novamente. ♡'}
 document.getElementById('music').addEventListener('click',startMusic);
