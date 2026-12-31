@@ -53,6 +53,25 @@ h2{text-align:center;color:var(--wine);font-weight:normal;font-size:clamp(27px,6
 @keyframes twinkle{50%{opacity:.35;transform:scale(1.3) rotate(20deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floatup{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+
+/* Segunda surpresa: presente secreto */
+.gift-stage{display:none;text-align:center;margin:22px auto;padding:clamp(24px,6vw,42px);background:#ffffffdf;border:1px solid #fff;border-radius:30px;box-shadow:0 20px 65px #a64e7220;animation:rise .7s ease both}
+.gift-stage.show{display:block}
+.gift-box-wrap{height:220px;display:grid;place-items:center;perspective:700px}
+.gift-box{position:relative;width:150px;height:112px;margin-top:48px;transform-style:preserve-3d;animation:giftBob 2.2s ease-in-out infinite}
+.gift-base{position:absolute;bottom:0;left:0;width:150px;height:92px;border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#c94e7d,#f3a9c3 50%,#c94e7d);box-shadow:0 16px 25px #9d456333}
+.gift-base:before{content:"";position:absolute;left:62px;top:0;width:26px;height:100%;background:linear-gradient(90deg,#ffe8a8,#fff5d2,#e8bd68)}
+.gift-lid{position:absolute;z-index:2;left:-10px;top:8px;width:170px;height:30px;border-radius:8px;background:linear-gradient(90deg,#d65e8b,#ffd0df 50%,#d65e8b);transform-origin:12% 90%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gift-lid:before{content:"";position:absolute;left:72px;top:0;width:26px;height:100%;background:#fff0c8}
+.gift-bow{position:absolute;z-index:3;left:58px;top:-27px;width:34px;height:35px;border:9px solid #f5d68e;border-radius:70% 20% 70% 20%;transform:rotate(-28deg)}
+.gift-bow:after{content:"";position:absolute;width:34px;height:35px;left:8px;top:-8px;border:9px solid #f5d68e;border-radius:20% 70% 20% 70%;transform:rotate(55deg)}
+.gift-box.open .gift-lid{transform:translate(-20px,-75px) rotate(-28deg)}
+.gift-box.open{animation:none}
+.gift-message{display:none;max-width:510px;margin:14px auto 0;font-size:clamp(17px,4vw,20px);line-height:1.85;color:#805d70;animation:rise .8s ease both}
+.gift-message.show{display:block}
+.gift-note{font-size:clamp(23px,5vw,30px);color:var(--wine);line-height:1.45}
+@keyframes giftBob{50%{transform:translateY(-9px) rotate(1deg)}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -105,7 +124,28 @@ h2{text-align:center;color:var(--wine);font-weight:normal;font-size:clamp(27px,6
 <h2>Um doce brinde à sua vida! 💗</h2>
 <p>Faça um pedido, feche os olhinhos por um instante e nunca deixe de acreditar na magia das coisas boas. Que venham muitos motivos para comemorar!</p>
 <p style="font-size:25px;margin-top:18px">🎉 🎀 ✨ 🎈</p>
+
+<div style="text-align:center">
+<button id="secretGiftButton" type="button">Abrir meu último presentinho 🎁</button>
+</div>
 </section>
+<section class="gift-stage" id="secretGift" aria-labelledby="giftTitle">
+<div class="section-mark">🎀 ✨ 🎀</div>
+<h2 id="giftTitle">Um presente guardado com carinho</h2>
+<div class="gift-box-wrap">
+<div class="gift-box" id="animatedGift" role="img" aria-label="Caixa de presente rosa e dourada">
+<div class="gift-lid"><span class="gift-bow"></span></div><div class="gift-base"></div>
+</div>
+</div>
+<button id="openGift" type="button">Desembrulhar sua surpresa 💗</button>
+<div class="gift-message" id="giftMessage">
+<p class="gift-note">“Talvez a distância não deixe a gente pertinho, mas espero que, sempre que ouvir essa melodia, você se lembre de que alguém preparou tudo isso pensando em você.”</p>
+<p>Que essa pequena música seja uma lembrança doce deste carinho. Obrigado por fazer parte de um pedacinho tão bonito do meu ano. 💗</p>
+<p style="font-size:28px">♡ ✨ 🌷 ♡</p>
+</div>
+<p style="font:12px Arial,sans-serif;color:#bd829c;margin-top:18px" id="musicHint">A melodia começa quando você abrir o presente. 🔔</p>
+</section>
+
 <p class="footer">Feito com carinho, especialmente para você ♡</p>
 </main>
 <script>
@@ -129,6 +169,36 @@ function celebrate(){
   document.body.appendChild(item);setTimeout(()=>item.remove(),11000);
  }
 }
+
+document.getElementById('secretGiftButton').addEventListener('click',()=>{
+ const stage=document.getElementById('secretGift');stage.classList.add('show');
+ document.getElementById('secretGiftButton').disabled=true;
+ stage.scrollIntoView({behavior:'smooth',block:'center'});
+});
+let melodyStarted=false;
+function playOriginalMelody(){
+ if(melodyStarted)return;melodyStarted=true;
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){document.getElementById('musicHint').textContent='Seu navegador não permite tocar a melodia, mas a mensagem continua aqui. 💗';return}
+ const ctx=new AudioCtx();const master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination);
+ const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,587.33,523.25,392];
+ notes.forEach((hz,i)=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.42;
+  osc.type='sine';osc.frequency.value=hz;gain.gain.setValueAtTime(.001,start);
+  gain.gain.exponentialRampToValueAtTime(.7,start+.05);gain.gain.exponentialRampToValueAtTime(.001,start+.38);
+  osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+.4);
+ });
+ document.getElementById('musicHint').textContent='Uma pequena melodia original, feita para acompanhar este carinho. 🎶';
+}
+document.getElementById('openGift').addEventListener('click',()=>{
+ document.getElementById('animatedGift').classList.add('open');
+ document.getElementById('giftMessage').classList.add('show');
+ document.getElementById('openGift').disabled=true;
+ playOriginalMelody();
+ document.getElementById('giftMessage').scrollIntoView({behavior:'smooth',block:'center'});
+ celebrate();
+});
+
 const ambient=['♡','✧','♥','✦'];
 for(let i=0;i<18;i++){
  const item=document.createElement('span');item.className='float';item.textContent=ambient[i%ambient.length];
