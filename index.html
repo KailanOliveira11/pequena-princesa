@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<title>Pequena Princesa do meu Coração</title>
+<style>
+:root{--pink:#e85d86;--deep:#9d345b;--cream:#fff8f6;--ink:#583c49}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 10%,#ffe0eb 0,transparent 32%),radial-gradient(circle at 90% 80%,#f9dce9 0,transparent 30%),linear-gradient(135deg,#fff8f6,#fff0f4);overflow-x:hidden}
+main{min-height:100svh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.card{width:min(100%,680px);text-align:center;padding:clamp(28px,7vw,58px) clamp(20px,6vw,54px);border:1px solid #ffffffc9;border-radius:30px;background:#ffffffc9;box-shadow:0 24px 70px #a9476d1c;backdrop-filter:blur(8px);position:relative;z-index:1}
+.crown{font-size:42px;display:block;animation:float 3s ease-in-out infinite}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin:17px 0 12px}
+h1{font-size:clamp(34px,8vw,57px);line-height:1.08;color:var(--deep);font-weight:normal;margin:0 auto 18px}
+.lead{font-size:clamp(17px,3.8vw,20px);line-height:1.7;max-width:500px;margin:0 auto;color:#785565}
+button{border:0;border-radius:999px;padding:16px 25px;background:linear-gradient(135deg,#ed789a,#d94f7c);color:white;font:600 14px Arial,sans-serif;letter-spacing:.3px;box-shadow:0 9px 22px #d94f7c40;cursor:pointer;margin-top:28px;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 13px 26px #d94f7c55}
+button:focus-visible{outline:3px solid #9d345b;outline-offset:4px}
+.letter{display:none;text-align:left;margin:30px auto 0;padding:25px 22px;border-radius:20px;background:#fff7fa;border:1px solid #f8dce6;font-size:17px;line-height:1.85;animation:appear .7s ease both}
+.letter.show{display:block}
+.sign{text-align:right;color:var(--deep);font-style:italic;margin-top:20px}
+.foot{font:12px Arial,sans-serif;color:#b17b91;margin-top:28px}
+.spark{position:fixed;z-index:0;pointer-events:none;animation:drift linear infinite;opacity:.65}
+@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes drift{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-12vh) rotate(360deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" aria-labelledby="title">
+<span class="crown" aria-hidden="true">👑</span>
+<p class="eyebrow">Hoje é dia de celebrar você</p>
+<h1 id="title">Pequena Princesa do meu Coração</h1>
+<p class="lead">Que seu dia seja tão lindo quanto o sorriso que você consegue despertar, mesmo estando do outro lado de uma tela. 💗</p>
+<button id="open" type="button" aria-expanded="false" aria-controls="letter">Tenho uma mensagem para você ✨</button>
+<div class="letter" id="letter">
+<p>Feliz aniversário, pequena! 🎂💖</p>
+<p>Às vezes, a vida surpreende a gente de um jeito inesperado. Quem diria que uma conversa, começada no Linky, poderia fazer alguém se tornar tão especial?</p>
+<p>Mesmo tendo nos conhecido assim, por mensagens, quero que saiba que gosto muito de poder conversar com você e de ter tido a oportunidade de cruzar o seu caminho.</p>
+<p>Desejo que este novo ciclo traga muitos motivos para sorrir, sonhos se realizando, carinho de verdade e momentos que façam seu coração ficar quentinho. Que nunca faltem luz, paz e pessoas que reconheçam o quanto você é especial.</p>
+<p>Aproveite muito o seu dia. Você merece coisas lindas, hoje e sempre! 🌷</p>
+<p class="sign">Com carinho, alguém que ficou feliz por te conhecer. 💕</p>
+</div>
+<p class="foot">Um pequeno carinho, feito especialmente para arrancar um sorriso. ♡</p>
+</section>
+</main>
+<script>
+const symbols=['♡','✦','♥','✧','💕'];
+for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.textContent=symbols[i%symbols.length];s.style.left=(Math.random()*100)+'%';s.style.fontSize=(12+Math.random()*20)+'px';s.style.animationDuration=(9+Math.random()*13)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.color=i%2?'#e98aaa':'#d8a1ba';document.body.appendChild(s)}
+const button=document.getElementById('open'),letter=document.getElementById('letter');
+button.addEventListener('click',()=>{letter.classList.add('show');button.setAttribute('aria-expanded','true');button.textContent='Uma chuva de carinho para você 💗';button.disabled=true;for(let i=0;i<34;i++){const p=document.createElement('span');p.textContent=['💗','✨','🌸','💕'][i%4];p.style.cssText='position:fixed;z-index:5;left:'+Math.random()*100+'vw;top:-30px;font-size:'+(15+Math.random()*18)+'px;pointer-events:none;animation:drift '+(3+Math.random()*4)+'s linear forwards';document.body.appendChild(p);setTimeout(()=>p.remove(),7500)}});
+</script>
+</body>
+</html>
