@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Parte 2 — Um presente para você ♡</title>
+<style>
+:root{--rose:#d95d8a;--wine:#8e3d62;--ink:#705365}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 16px 50px;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fffaf8,#fff0f5 55%,#f5dce8);display:grid;place-items:center;overflow-x:hidden}
+main{width:min(100%,720px);text-align:center}
+.card{background:#ffffffdf;border:1px solid white;border-radius:30px;padding:clamp(26px,7vw,58px) clamp(20px,6vw,48px);box-shadow:0 20px 65px #a64e7220}
+.kicker{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c16b8e}
+h1{font-size:clamp(38px,9vw,62px);line-height:1.08;font-weight:normal;color:var(--wine);margin:12px 0}
+p{font-size:18px;line-height:1.8}
+.gift{height:190px;display:grid;place-items:center;margin:14px 0}
+.box{width:154px;height:105px;position:relative;margin-top:48px;animation:bob 2.4s ease-in-out infinite}
+.base{position:absolute;bottom:0;width:154px;height:92px;border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#c94e7d,#f3a9c3 50%,#c94e7d);box-shadow:0 16px 25px #9d456333}
+.base:before{content:"";position:absolute;left:64px;width:26px;height:100%;background:linear-gradient(90deg,#ffe8a8,#fff5d2,#e8bd68)}
+.lid{position:absolute;z-index:2;left:-9px;top:8px;width:172px;height:29px;border-radius:8px;background:linear-gradient(90deg,#d65e8b,#ffd0df 50%,#d65e8b);transform-origin:12% 90%;transition:transform .9s}
+.lid:before{content:"";position:absolute;left:73px;width:26px;height:100%;background:#fff0c8}
+.bow{position:absolute;left:58px;top:-26px;width:35px;height:35px;border:9px solid #f5d68e;border-radius:70% 20% 70% 20%;transform:rotate(-28deg)}
+.bow:after{content:"";position:absolute;width:34px;height:35px;left:8px;top:-8px;border:9px solid #f5d68e;border-radius:20% 70% 20% 70%;transform:rotate(55deg)}
+.box.open .lid{transform:translate(-18px,-72px) rotate(-28deg)}
+button{border:0;border-radius:999px;padding:16px 25px;margin:10px 5px;background:linear-gradient(135deg,#ed91b2,#ce5685);color:white;font:600 14px Arial,sans-serif;box-shadow:0 9px 23px #ce568544;cursor:pointer}
+button:focus-visible{outline:3px solid #8e3d62;outline-offset:4px}
+.secondary{background:#fff;color:#a14d73;border:1px solid #edbfd1;box-shadow:none}
+.message{display:none;max-width:530px;margin:24px auto 0;animation:rise .8s ease both}
+.message.show{display:block}
+.quote{font-size:clamp(22px,5vw,29px);line-height:1.55;color:var(--wine)}
+.music-status{font:13px Arial,sans-serif;color:#bd829c;margin-top:16px}
+.note{font-size:32px;letter-spacing:9px;color:#d77b9f;margin:16px}
+.back{display:inline-block;margin-top:22px;color:#a14d73;text-decoration:none;font:14px Arial,sans-serif}
+@keyframes bob{50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main><section class="card">
+<div style="font-size:48px">👑</div>
+<p class="kicker">Uma surpresa só sua</p>
+<h1>Parte 2<br>Um presente especial</h1>
+<p>Você chegou até aqui… então merece abrir mais um pedacinho dessa surpresa. 💗</p>
+<div class="gift"><div class="box" id="box"><div class="lid"><span class="bow"></span></div><div class="base"></div></div></div>
+<button id="open">Abrir meu presente 🎀</button>
+<div class="message" id="message">
+<p class="quote">“Talvez a distância não deixe a gente pertinho, mas espero que, sempre que ouvir essa melodia, você se lembre de que alguém preparou tudo isso pensando em você.”</p>
+<p>Que essa pequena música seja uma lembrança doce deste carinho. Obrigado por fazer parte de um pedacinho tão bonito do meu ano. 💗</p>
+<div class="note">♡ ♪ ✨ ♫ ♡</div>
+<button id="music">▶ Tocar nossa melodia</button>
+<button class="secondary" id="pause">Ⅱ Pausar música</button>
+<p class="music-status" id="status">A melodia é original e começa quando você tocar no botão. 🎶</p>
+</div>
+<a class="back" href="index.html">← Voltar para a primeira parte</a>
+</section></main>
+<script>
+const box=document.getElementById('box'),message=document.getElementById('message');
+document.getElementById('open').addEventListener('click',()=>{
+ box.classList.add('open');message.classList.add('show');
+ document.getElementById('open').disabled=true;
+});
+let ctx=null,master=null,loopTimer=null,playing=false,step=0;
+const melody=[{n: [523.25,659.25,783.99],d:0.42},{n:[587.33,698.46,880],d:0.42},{n:[659.25,783.99,987.77],d:0.42},{n:[587.33,698.46,880],d:0.42},{n:[523.25,659.25,783.99],d:0.42},{n:[493.88,587.33,739.99],d:0.42},{n:[440,523.25,659.25],d:0.42},{n:[493.88,587.33,739.99],d:0.42},{n:[523.25,659.25,783.99],d:0.42},{n:[659.25,783.99,987.77],d:0.42},{n:[783.99,987.77,1174.66],d:0.42},{n:[659.25,783.99,987.77],d:0.42},{n:[587.33,698.46,880],d:0.42},{n:[523.25,659.25,783.99],d:0.42},{n:[493.88,587.33,739.99],d:0.42},{n:[523.25,659.25,783.99],d:0.84}];
+function tone(freq,start,duration,volume,type){
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,start);
+ gain.gain.setValueAtTime(0.0001,start);
+ gain.gain.exponentialRampToValueAtTime(volume,start+0.025);
+ gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+ osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+0.03);
+}
+function scheduleBar(){
+ if(!playing)return;
+ const bar=melody[step%melody.length],now=ctx.currentTime;
+ tone(bar.n[0],now,.65,.20,'triangle');
+ tone(bar.n[1],now+.04,.52,.11,'sine');
+ tone(bar.n[2],now+.08,.48,.08,'sine');
+ tone(bar.n[0]/2,now,.72,.09,'sine');
+ step++;
+ loopTimer=setTimeout(scheduleBar,bar.d*1000);
+}
+async function startMusic(){
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.getElementById('status').textContent='Este navegador não oferece suporte ao áudio.';return}ctx=new AC();master=ctx.createGain();master.gain.value=.24;master.connect(ctx.destination)}
+ await ctx.resume();if(playing)return;playing=true;document.getElementById('status').textContent='Tocando uma melodia original para acompanhar seu presente. 💗';scheduleBar();
+}
+function stopMusic(){playing=false;clearTimeout(loopTimer);if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.04)}document.getElementById('status').textContent='Melodia pausada. Quando quiser, é só tocar novamente. ♡'}
+document.getElementById('music').addEventListener('click',startMusic);
+document.getElementById('pause').addEventListener('click',stopMusic);
+</script>
+</body></html>
